@@ -162,8 +162,8 @@ defmodule FixedGearWeb.BikesComponents do
     """
   end
 
-  @bike_photo_frame_class "aspect-[3/2] w-full self-start overflow-hidden rounded-xl bg-base-300"
-  @bike_photo_img_class "h-full w-full object-contain"
+  @bike_photo_frame_class "flex w-full self-start justify-center"
+  @bike_photo_img_class "block h-auto max-h-[80dvh] w-auto max-w-full rounded-xl object-contain"
 
   attr :id, :string, default: nil
   attr :src, :string, required: true
