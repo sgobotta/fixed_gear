@@ -150,7 +150,7 @@ defmodule FixedGearWeb.BikesComponents do
             phx-remove={keep_panel_during_collapse()}
           >
             <div class={[
-              "mt-4 rounded-2xl border border-base-300 bg-base-200/60 p-4",
+              "mt-4 -mx-2 rounded-2xl border border-base-300 bg-base-200/60 p-2 sm:mx-0 sm:p-4",
               @content_class
             ]}>
               {render_slot(@content)}
@@ -162,8 +162,8 @@ defmodule FixedGearWeb.BikesComponents do
     """
   end
 
-  @bike_photo_frame_class "aspect-[3/2] w-full self-start overflow-hidden rounded-xl bg-base-300"
-  @bike_photo_img_class "h-full w-full object-contain"
+  @bike_photo_frame_class "flex w-full self-start justify-center"
+  @bike_photo_img_class "block h-auto max-h-[80dvh] w-auto max-w-full rounded-xl object-contain"
 
   attr :id, :string, default: nil
   attr :src, :string, required: true

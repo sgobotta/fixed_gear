@@ -159,7 +159,7 @@ defmodule FixedGearWeb.BikesLiveTest do
     refute has_element?(view, "#bike-#{second.id}-expand-inner")
   end
 
-  test "shows bike photos in a landscape frame", %{conn: conn} do
+  test "shows bike photos at their own aspect ratio", %{conn: conn} do
     {png, "image/png"} = landscape_png_photo()
     assert png_size(png) == {6, 4}
 
@@ -167,7 +167,12 @@ defmodule FixedGearWeb.BikesLiveTest do
     {:ok, view, _html} = live(conn, ~p"/bikes/#{bike.id}/weight")
 
     assert has_element?(view, "#bike-#{bike.id}-photo")
-    assert has_element?(view, ~s(#bike-#{bike.id}-photo[class*="aspect-[3/2]"]))
+
+    assert has_element?(
+             view,
+             ~s(#bike-#{bike.id}-photo img[class*="max-h-[80dvh]"])
+           )
+
     assert has_element?(view, ~s(#bike-#{bike.id}-photo[class*="self-start"]))
 
     assert has_element?(
