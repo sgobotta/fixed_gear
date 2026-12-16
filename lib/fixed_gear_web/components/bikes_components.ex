@@ -150,7 +150,7 @@ defmodule FixedGearWeb.BikesComponents do
             phx-remove={keep_panel_during_collapse()}
           >
             <div class={[
-              "mt-4 rounded-2xl border border-base-300 bg-base-200/60 p-4",
+              "mt-4 -mx-2 rounded-2xl border border-base-300 bg-base-200/60 p-2 sm:mx-0 sm:p-4",
               @content_class
             ]}>
               {render_slot(@content)}
