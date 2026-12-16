@@ -78,7 +78,13 @@ defmodule FixedGearWeb.BikesComponents do
 
   def expandable_list_row(assigns) do
     ~H"""
-    <div id={@id} class="flex min-w-0 flex-col px-4 py-4 sm:px-5">
+    <div
+      id={@id}
+      class={[
+        "flex min-w-0 flex-col px-4 py-4 transition-colors duration-300 sm:px-5",
+        @expanded && "bg-base-200/60"
+      ]}
+    >
       <div class="flex w-full min-w-0 items-center gap-2">
         <.link
           id={"#{@id}-header"}
@@ -150,7 +156,7 @@ defmodule FixedGearWeb.BikesComponents do
             phx-remove={keep_panel_during_collapse()}
           >
             <div class={[
-              "mt-4 -mx-2 rounded-2xl border border-base-300 bg-base-200/60 p-2 sm:mx-0 sm:p-4",
+              "mt-4",
               @content_class
             ]}>
               {render_slot(@content)}
